@@ -1,0 +1,54 @@
+{
+  "provenance": "ILLUSTRATIVE",
+  "note": "Illustrative placeholder fragility parameters for testing and demonstration only. Not from any published standard.",
+  "curves": [
+    {
+      "structural_class": "ILL_CLASS_A",
+      "damage_state": "DS1_MODERATE",
+      "median": 0.20,
+      "beta": 0.45,
+      "median_log_std": 0.15,
+      "beta_std": 0.05
+    },
+    {
+      "structural_class": "ILL_CLASS_A",
+      "damage_state": "DS2_EXTENSIVE",
+      "median": 0.40,
+      "beta": 0.45,
+      "median_log_std": 0.15,
+      "beta_std": 0.05
+    },
+    {
+      "structural_class": "ILL_CLASS_B",
+      "damage_state": "DS1_MODERATE",
+      "median": 0.35,
+      "beta": 0.40,
+      "median_log_std": 0.12,
+      "beta_std": 0.04
+    },
+    {
+      "structural_class": "ILL_CLASS_B",
+      "damage_state": "DS2_EXTENSIVE",
+      "median": 0.65,
+      "beta": 0.40,
+      "median_log_std": 0.12,
+      "beta_std": 0.04
+    },
+    {
+      "structural_class": "ILL_CLASS_C",
+      "damage_state": "DS1_MODERATE",
+      "median": 0.55,
+      "beta": 0.40,
+      "median_log_std": 0.10,
+      "beta_std": 0.04
+    },
+    {
+      "structural_class": "ILL_CLASS_C",
+      "damage_state": "DS2_EXTENSIVE",
+      "median": 0.95,
+      "beta": 0.40,
+      "median_log_std": 0.10,
+      "beta_std": 0.04
+    }
+  ]
+}
