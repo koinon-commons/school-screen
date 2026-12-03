@@ -1,0 +1,37 @@
+{
+  "repo": "school-screen",
+  "criteria": [
+    {
+      "id": "K1",
+      "description": "for a single building with a point-value hazard curve and a fixed fragility curve, risk matches a closed-form or high-resolution quadrature answer you derive in the test, within a stated tolerance."
+    },
+    {
+      "id": "K2",
+      "description": "Monte Carlo results are identical for the same seed and converge as the sample count grows (test the trend, not one number)."
+    },
+    {
+      "id": "K3",
+      "description": "with all buildings identical, every building's top-k probability is k/n within sampling error."
+    },
+    {
+      "id": "K4",
+      "description": "removing a field from one building widens that building's rank interval or leaves it unchanged. It never narrows it."
+    },
+    {
+      "id": "K5",
+      "description": "voi ranks a field that fully determines class above a field with no effect, on a constructed case."
+    },
+    {
+      "id": "K6",
+      "description": "the quickstart runs on the bundled example inventory offline and writes valid Assessment records."
+    },
+    {
+      "id": "K7",
+      "description": "a run that uses any ILLUSTRATIVE curve shows the banner on every report page."
+    },
+    {
+      "id": "K8",
+      "description": "the forbidden-phrase test from hard rule 7 passes."
+    }
+  ]
+}
