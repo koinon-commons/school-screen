@@ -15,7 +15,9 @@ from school_screen.risk import compute_building_risk
 from school_screen.typology import infer_typology
 from school_screen.voi import compute_voi
 
-DEFAULT_FRAGILITY = Path(__file__).resolve().parent.parent.parent / "examples" / "fragility_illustrative.json"
+DEFAULT_FRAGILITY = (
+    Path(__file__).resolve().parent.parent.parent / "examples" / "fragility_illustrative.json"
+)
 
 
 def run_screening(

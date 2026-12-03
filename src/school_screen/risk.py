@@ -93,7 +93,9 @@ def compute_building_risk(
                 if f_curve.beta_std > 0.0
                 else f_curve.beta
             )
-            lam = integrate_annual_rate(im_arr, haz_samples[chosen_haz_idx[i]], f_curve, med_i, beta_i)
+            lam = integrate_annual_rate(
+                im_arr, haz_samples[chosen_haz_idx[i]], f_curve, med_i, beta_i
+            )
             probs[i] = float(1.0 - np.exp(-lam))
 
         ds_prov = combine(ds_provs)

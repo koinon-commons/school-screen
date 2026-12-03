@@ -49,7 +49,9 @@ def infer_typology(building: Building, sources_dir: Path | None = None) -> Typol
     storeys = building.storeys
 
     if year is None and storeys is None:
-        return TypologyResult(probabilities=_uniform_illustrative(), provenance=Provenance.ILLUSTRATIVE)
+        return TypologyResult(
+            probabilities=_uniform_illustrative(), provenance=Provenance.ILLUSTRATIVE
+        )
 
     # Illustrative heuristic weights (not from a real standard; tagged ILLUSTRATIVE).
     if year is not None and storeys is not None:

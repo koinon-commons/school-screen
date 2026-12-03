@@ -34,7 +34,9 @@ def rank_buildings(
     k_eff = max(1, min(k, n))
     rng = np.random.default_rng(seed)
 
-    sample_lists = [r.damage_risks[damage_state].samples or [r.damage_risks[damage_state].value] for r in risks]
+    sample_lists = [
+        r.damage_risks[damage_state].samples or [r.damage_risks[damage_state].value] for r in risks
+    ]
     n_samples = min(len(s) for s in sample_lists)
     matrix = np.asarray([s[:n_samples] for s in sample_lists], dtype=float)  # (n, n_samples)
 

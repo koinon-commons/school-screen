@@ -97,12 +97,12 @@ def compute_voi(
         for field in missing:
             if field == "structural_class":
                 candidates: list[tuple[float, object]] = [
-                    (prob, {cls: 1.0})
-                    for cls, prob in typ.probabilities.items()
-                    if prob > 0.0
+                    (prob, {cls: 1.0}) for cls, prob in typ.probabilities.items() if prob > 0.0
                 ]
                 if not candidates:
-                    candidates = [(1.0 / len(ILLUSTRATIVE_CLASSES), {c: 1.0}) for c in ILLUSTRATIVE_CLASSES]
+                    candidates = [
+                        (1.0 / len(ILLUSTRATIVE_CLASSES), {c: 1.0}) for c in ILLUSTRATIVE_CLASSES
+                    ]
             elif field == "year_built" and b.structural_class is None:
                 candidates = [(0.5, 1960), (0.5, 1995)]
             elif field == "storeys" and b.structural_class is None:
@@ -153,7 +153,9 @@ def compute_voi(
                 alt_r = alt_ranks[b.id]
                 alt_width = alt_r.rank_interval[1] - alt_r.rank_interval[0]
                 p_shift = abs(alt_r.top_k_prob.value - base_r.top_k_prob.value)
-                width_red = max(0.0, float(base_width - alt_width)) / max(1.0, float(len(buildings)))
+                width_red = max(0.0, float(base_width - alt_width)) / max(
+                    1.0, float(len(buildings))
+                )
                 impacts.append(p_shift + width_red)
                 weights.append(w)
 

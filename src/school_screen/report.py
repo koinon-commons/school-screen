@@ -60,7 +60,9 @@ def build_assessments(
         inputs_map = {
             "risk_model": br.overall_provenance,
             "inventory_completeness": (
-                Provenance.MEASURED if not missing_fields.get(br.building_id) else Provenance.ASSUMED
+                Provenance.MEASURED
+                if not missing_fields.get(br.building_id)
+                else Provenance.ASSUMED
             ),
         }
         assessments.append(
@@ -119,7 +121,7 @@ def write_reports(
         p = rk.top_k_prob
         lo, hi = p.interval if p.interval else (p.value, p.value)
         rank_rows.append(
-            f"<tr><td><a href=\"buildings/{bid_esc}.html\">{bid_esc}</a></td>"
+            f'<tr><td><a href="buildings/{bid_esc}.html">{bid_esc}</a></td>'
             f"<td>{p.value:.3f} ({lo:.3f}–{hi:.3f})</td>"
             f"<td>{rk.rank_interval[0]}–{rk.rank_interval[1]}</td>"
             f"<td>{html.escape(rk.provenance.value)}</td></tr>"
@@ -147,7 +149,7 @@ def write_reports(
 <h2>Priority Ranking</h2>
 <table>
 <thead><tr><th>Building</th><th>Top-k Probability (90% CI)</th><th>Rank Interval (5%-95%)</th><th>Provenance</th></tr></thead>
-<tbody>{''.join(rank_rows)}</tbody>
+<tbody>{"".join(rank_rows)}</tbody>
 </table>
 <h2>Measure Next (Value of Information)</h2>
 <table>
@@ -186,7 +188,7 @@ def write_reports(
 <p><strong>Missing Fields:</strong> {html.escape(miss_txt)}</p>
 <table>
 <thead><tr><th>Damage State</th><th>Annual Probability (Mean)</th><th>5%-95% Interval</th><th>Provenance</th></tr></thead>
-<tbody>{''.join(ds_rows)}</tbody>
+<tbody>{"".join(ds_rows)}</tbody>
 </table>
 </body>
 </html>

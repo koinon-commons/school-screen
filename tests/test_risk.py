@@ -14,7 +14,9 @@ def test_risk_deterministic_matches_quadrature() -> None:
     im = [0.05, 0.1, 0.2, 0.5, 1.0, 2.0]
     k0, k = 1e-4, 2.2
     rates = [k0 * (x ** (-k)) for x in im]
-    haz = HazardCurve(im_values=im, rate_samples=[rates], im_unit="g", provenance=Provenance.ASSUMED)
+    haz = HazardCurve(
+        im_values=im, rate_samples=[rates], im_unit="g", provenance=Provenance.ASSUMED
+    )
     fc = FragilityCurve(structural_class="C1", damage_state="DS1", median=0.4, beta=0.4)
     reg = FragilityRegistry(curves={("C1", "DS1"): fc}, provenance=Provenance.ILLUSTRATIVE)
     typ = TypologyResult(probabilities={"C1": 1.0}, provenance=Provenance.MEASURED)
