@@ -1,0 +1,6 @@
+id,latitude,longitude,year_built,storeys,structural_class,floor_area,occupancy_count
+SCH-001,37.77,-122.42,1962,2,ILL_CLASS_A,2100,400
+SCH-002,37.78,-122.41,1978,3,,2800,520
+SCH-003,37.79,-122.43,,1,,1400,250
+SCH-004,37.76,-122.40,1995,2,ILL_CLASS_C,1900,310
+SCH-005,,,,,
