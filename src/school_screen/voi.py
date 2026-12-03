@@ -51,10 +51,12 @@ def _apply_hypothetical(b: Building, field: str, value: object) -> Building:
     elif field == "storeys":
         data["storeys"] = value
     elif field == "floor_area":
+        assert isinstance(value, (int, float))
         data["floor_area"] = Quantity(
             value=float(value), unit="m2", provenance=Provenance.ASSUMED
         ).model_dump()
     elif field == "occupancy_count":
+        assert isinstance(value, (int, float))
         data["occupancy_count"] = Quantity(
             value=float(value), unit="persons", provenance=Provenance.ASSUMED
         ).model_dump()

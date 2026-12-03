@@ -14,11 +14,23 @@ from school_screen.risk import BuildingRisk
 from school_screen.voi import MeasureNextItem
 
 _BASE_CSS = """
-body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #1f2933; }
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  color: #1f2933;
+}
 table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
 th, td { border: 1px solid #cbd2d9; padding: 0.5rem; text-align: left; }
 th { background: #f0f4f8; }
-.provenance-banner { background: #fff3cd; border: 2px solid #d97706; padding: 0.75rem 1rem; margin-bottom: 1.5rem; font-weight: 600; }
+.provenance-banner {
+  background: #fff3cd;
+  border: 2px solid #d97706;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
 .note { color: #52606d; font-size: 0.95rem; }
 """.strip()
 
@@ -145,10 +157,15 @@ def write_reports(
 <body>
 {banner}
 <h1>District Screening Summary</h1>
-<p class="note">Prioritizes buildings for engineering inspection. Does not evaluate occupancy suitability.</p>
+<p class="note">
+  Prioritizes buildings for engineering inspection. Does not evaluate occupancy suitability.
+</p>
 <h2>Priority Ranking</h2>
 <table>
-<thead><tr><th>Building</th><th>Top-k Probability (90% CI)</th><th>Rank Interval (5%-95%)</th><th>Provenance</th></tr></thead>
+<thead><tr>
+  <th>Building</th><th>Top-k Probability (90% CI)</th>
+  <th>Rank Interval (5%-95%)</th><th>Provenance</th>
+</tr></thead>
 <tbody>{"".join(rank_rows)}</tbody>
 </table>
 <h2>Measure Next (Value of Information)</h2>
@@ -184,10 +201,16 @@ def write_reports(
 <p><a href="../index.html">&larr; District Summary</a></p>
 <h1>Building {bid_esc}</h1>
 <p class="note">For engineering inspection prioritization only.</p>
-<p><strong>Top-k Probability:</strong> {rk.top_k_prob.value:.3f} | <strong>Rank Interval:</strong> {rk.rank_interval[0]}–{rk.rank_interval[1]}</p>
+<p>
+  <strong>Top-k Probability:</strong> {rk.top_k_prob.value:.3f} |
+  <strong>Rank Interval:</strong> {rk.rank_interval[0]}–{rk.rank_interval[1]}
+</p>
 <p><strong>Missing Fields:</strong> {html.escape(miss_txt)}</p>
 <table>
-<thead><tr><th>Damage State</th><th>Annual Probability (Mean)</th><th>5%-95% Interval</th><th>Provenance</th></tr></thead>
+<thead><tr>
+  <th>Damage State</th><th>Annual Probability (Mean)</th>
+  <th>5%-95% Interval</th><th>Provenance</th>
+</tr></thead>
 <tbody>{"".join(ds_rows)}</tbody>
 </table>
 </body>
