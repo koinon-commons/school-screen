@@ -8,3 +8,4 @@
 - D4 checks commit-subject prefixes only for commits after da4bbc8, because the 13 earlier commits predate the prefix rule and cannot be rewritten. The attribution-trailer check covers all history.
 - D2 examples are fenced as ` ```python example ` and are executed from the repo root by `tests/test_docs.py`. `__init__.py` is covered by `index.md`.
 - Ruff docstring rules (spec 2B item 9) are not enabled in this catch-up because it would require editing source files; this is a known gap for a later behaviour-neutral pass.
+- Commit 347a7cc ("style: format docs example blocks with ruff") used a prefix outside the allowed list. History is not rewritten, so `tests/test_docs.py` exempts that single hash (`KNOWN_PREFIX_EXCEPTIONS`); every other commit after da4bbc8 is checked.
