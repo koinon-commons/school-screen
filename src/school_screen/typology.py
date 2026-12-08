@@ -1,4 +1,10 @@
-"""Structural typology inference with explicit illustrative fallback."""
+"""Structural typology inference with explicit illustrative fallback.
+
+Returns a probability distribution over structural classes
+(dimensionless). Without a user-supplied rules file the weights are
+invented placeholders and are tagged `ILLUSTRATIVE`; any result computed
+from them inherits that tag.
+"""
 
 from __future__ import annotations
 
@@ -13,7 +19,17 @@ ILLUSTRATIVE_CLASSES = ("ILL_CLASS_A", "ILL_CLASS_B", "ILL_CLASS_C")
 
 @dataclass(frozen=True)
 class TypologyResult:
-    """Inferred structural class distribution and its provenance."""
+    """Inferred structural class distribution and its provenance.
+
+    Attributes
+    ----------
+    probabilities : dict
+        Structural class label to probability (dimensionless, in [0, 1]).
+        The distribution itself represents uncertainty about which class
+        the building belongs to.
+    provenance : Provenance
+        Provenance tag of the distribution.
+    """
 
     probabilities: dict[str, float]
     provenance: Provenance
@@ -29,6 +45,23 @@ def infer_typology(building: Building, sources_dir: Path | None = None) -> Typol
 
     Uses `sources/typology_rules.json` if present; otherwise uses three
     illustrative classes tagged Provenance.ILLUSTRATIVE.
+
+    Parameters
+    ----------
+    building : koinon_schema.Building
+        Building with optional ``year_built`` (calendar year),
+        ``storeys`` (count) and ``structural_class``.
+    sources_dir : pathlib.Path, optional
+        Folder that may hold ``typology_rules.json``.
+
+    Returns
+    -------
+    TypologyResult
+        Class probabilities (dimensionless). Provenance is the recorded
+        field tag when the building already has a class, `ASSUMED` for a
+        rules file, otherwise `ILLUSTRATIVE`. The spread of the
+        distribution is the uncertainty over class; a supplied class is
+        returned as given.
     """
     if building.structural_class is not None:
         prov = building.field_provenance.get("structural_class", Provenance.MEASURED)
