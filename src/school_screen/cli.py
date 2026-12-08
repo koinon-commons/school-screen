@@ -1,4 +1,12 @@
-"""CLI for school-screen."""
+"""CLI for school-screen.
+
+Runs the offline screening pipeline and writes reports. Units and
+provenance are those of the underlying modules: risks are annual
+probabilities (1/year) with Monte Carlo intervals, and every report
+inherits the combined provenance tag of its inputs, with a visible
+banner when any input is `SYNTHETIC` or `ILLUSTRATIVE`. The seed is
+recorded in the output.
+"""
 
 from __future__ import annotations
 
@@ -29,7 +37,33 @@ def run_screening(
     n_samples: int = 200,
     seed: int = 42,
 ) -> int:
-    """Execute the full offline screening pipeline."""
+    """Execute the full offline screening pipeline.
+
+    Parameters
+    ----------
+    inventory_path : pathlib.Path
+        CSV or GeoJSON inventory (coordinates in degrees, area in m2).
+    hazard_path : pathlib.Path or None
+        Hazard CSV or JSON (rates 1/yr, IM in g); None selects the
+        `SYNTHETIC` generator.
+    out_dir : pathlib.Path
+        Output directory for reports.
+    fragility_path : pathlib.Path, optional
+        Fragility JSON; defaults to the `ILLUSTRATIVE` example file.
+    top_k : int, optional
+        Top-k cutoff for ranking.
+    n_samples : int, optional
+        Monte Carlo draws per building.
+    seed : int, optional
+        Base random seed.
+
+    Returns
+    -------
+    int
+        Process exit code, 0 on success. Reports written to ``out_dir``
+        carry the combined provenance tag; the uncertainty in them is
+        propagated epistemic uncertainty (class, hazard, fragility).
+    """
     ing = load_inventory(inventory_path)
     frag_file = fragility_path or DEFAULT_FRAGILITY
     fragility = FragilityRegistry.from_json(frag_file)
@@ -79,6 +113,20 @@ def run_screening(
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Parse command-line arguments and run the requested command.
+
+    Parameters
+    ----------
+    argv : list of str, optional
+        Arguments; ``sys.argv`` is used when omitted.
+
+    Returns
+    -------
+    int
+        Process exit code (0 on success, 1 for an unknown command). No
+        quantity is returned; reports written by ``run`` carry the
+        provenance and uncertainty described in `run_screening`.
+    """
     parser = argparse.ArgumentParser(prog="school-screen", description="Seismic school screening.")
     sub = parser.add_subparsers(dest="command", required=True)
 
