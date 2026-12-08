@@ -1,4 +1,14 @@
-"""Seismic risk integration with seeded Monte Carlo uncertainty propagation."""
+"""Seismic risk integration with seeded Monte Carlo uncertainty propagation.
+
+Combines a hazard curve (annual exceedance rate, 1/yr, versus intensity
+in g), a structural class distribution and fragility curves into the
+annual probability of reaching each damage state (a probability per
+year, carried with the unit label "1/year"). Uncertainty is propagated by seeded Monte
+Carlo over class, hazard sample and fragility parameters; the seed is
+part of the output. The provenance of every result is the combination of
+its inputs' tags, so any `SYNTHETIC` or `ILLUSTRATIVE` input makes the
+result carry that tag.
+"""
 
 from __future__ import annotations
 
@@ -20,7 +30,32 @@ def integrate_annual_rate(
     beta: float,
     n_grid: int = 512,
 ) -> float:
-    """Integrate hazard exceedance rate with lognormal fragility over IM."""
+    """Integrate hazard exceedance rate with lognormal fragility over IM.
+
+    Parameters
+    ----------
+    im_values : numpy.ndarray
+        Strictly increasing IM levels, in g (or the curve's IM unit).
+    rates : numpy.ndarray
+        Annual exceedance rates (1/yr) at ``im_values``.
+    curve : FragilityCurve
+        Curve whose ``evaluate`` supplies the damage probability.
+    median : float
+        Fragility median in IM units for this draw.
+    beta : float
+        Fragility lognormal standard deviation (dimensionless) for this
+        draw.
+    n_grid : int, optional
+        Number of log-spaced integration points.
+
+    Returns
+    -------
+    float
+        Annual rate (1/yr) of reaching the damage state for one
+        hazard sample and one parameter draw. It inherits the tags of the
+        hazard and fragility inputs. It is a single draw with no
+        uncertainty of its own; the caller's sampling provides it.
+    """
     x_min = float(im_values[0])
     x_max = float(im_values[-1])
     grid = np.geomspace(x_min, x_max, n_grid)
@@ -42,7 +77,23 @@ def integrate_annual_rate(
 
 @dataclass(frozen=True)
 class BuildingRisk:
-    """Annual damage-state risk quantities for one building."""
+    """Annual damage-state risk quantities for one building.
+
+    Attributes
+    ----------
+    building_id : str
+        Identifier of the building.
+    damage_risks : dict
+        Damage state to `Quantity`: annual probability, unit "1/year",
+        with Monte Carlo samples, standard deviation and a 5%-95%
+        interval. The interval represents combined uncertainty in
+        structural class, hazard and fragility parameters, not
+        measurement error.
+    overall_provenance : Provenance
+        Combined tag of all inputs.
+    seed : int
+        Random seed used.
+    """
 
     building_id: str
     damage_risks: dict[str, Quantity]
@@ -58,7 +109,35 @@ def compute_building_risk(
     n_samples: int = 200,
     seed: int = 0,
 ) -> BuildingRisk:
-    """Compute annual probability of each damage state via Monte Carlo."""
+    """Compute annual probability of each damage state via Monte Carlo.
+
+    Parameters
+    ----------
+    building : koinon_schema.Building
+        Building being assessed (only its id is used here).
+    typology : TypologyResult
+        Class probabilities (dimensionless).
+    hazard_curve : HazardCurve
+        Annual exceedance rates (1/yr) at IM levels (g).
+    fragility : FragilityRegistry
+        Curves per class and damage state.
+    n_samples : int, optional
+        Number of Monte Carlo draws.
+    seed : int, optional
+        Random seed; recorded in the result.
+
+    Returns
+    -------
+    BuildingRisk
+        Annual probabilities (1/year) per damage state with samples, a
+        5%-95% interval and standard deviation. The provenance of each
+        quantity combines typology, hazard and fragility tags, so it is
+        `SYNTHETIC` or `ILLUSTRATIVE` whenever any input is. The
+        interval represents epistemic uncertainty from class, hazard and
+        fragility parameters; it is not a confidence interval on
+        observed damage. This is a screening quantity for prioritising
+        inspection, not a statement about any building's condition.
+    """
     rng = np.random.default_rng(seed)
     im_arr = np.asarray(hazard_curve.im_values, dtype=float)
     haz_samples = np.asarray(hazard_curve.rate_samples, dtype=float)
