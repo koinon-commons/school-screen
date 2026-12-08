@@ -28,6 +28,9 @@ def main() -> int:
         ("license-gate", [sys.executable, "scripts/license_gate.py"]),
     ]
 
+    # Catch-up addition (D1-D4): docs, changelog, tags and commit-subject checks.
+    checks.append(("docs-D1-D4", [sys.executable, "-m", "pytest", "-q", "tests/test_docs.py"]))
+
     for name, cmd in checks:
         ok, out = _run(cmd)
         results.append((name, "check", ok, out))
