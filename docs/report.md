@@ -16,8 +16,21 @@ from koinon_schema import Assessment
 from school_screen.cli import main
 
 with tempfile.TemporaryDirectory() as d:
-    assert main(["run", "examples/inventory.csv", "--hazard", "examples/hazard.csv",
-                 "--out", d, "--samples", "40"]) == 0
+    assert (
+        main(
+            [
+                "run",
+                "examples/inventory.csv",
+                "--hazard",
+                "examples/hazard.csv",
+                "--out",
+                d,
+                "--samples",
+                "40",
+            ]
+        )
+        == 0
+    )
     html = (Path(d) / "index.html").read_text(encoding="utf-8")
     assert "ILLUSTRATIVE" in html
     for item in json.loads((Path(d) / "assessments.json").read_text(encoding="utf-8")):

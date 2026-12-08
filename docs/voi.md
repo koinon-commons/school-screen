@@ -16,8 +16,14 @@ from school_screen.cli import main
 with tempfile.TemporaryDirectory() as d:
     rc = main(
         [
-            "run", "examples/inventory.csv", "--hazard", "examples/hazard.csv",
-            "--out", d, "--samples", "40",
+            "run",
+            "examples/inventory.csv",
+            "--hazard",
+            "examples/hazard.csv",
+            "--out",
+            d,
+            "--samples",
+            "40",
         ]
     )
     assert rc == 0
