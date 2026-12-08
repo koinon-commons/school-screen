@@ -1,4 +1,13 @@
-"""Inventory ingestion from CSV and GeoJSON into Building records."""
+"""Inventory ingestion from CSV and GeoJSON into Building records.
+
+Units follow the schema: coordinates in decimal degrees, location
+precision in metres, floor area in square metres (m2), occupancy as a
+count of persons (aggregate only, no individuals). Provenance tags
+applied on ingest: locations and floor areas `MEASURED`, occupancy counts
+`ASSUMED`. Fields that are absent stay absent (None) and are reported;
+nothing is imputed. Location precision (``precision_m``) is the
+uncertainty on coordinates; it defaults to 10 m when the file gives none.
+"""
 
 from __future__ import annotations
 
@@ -23,7 +32,18 @@ TRACKED_FIELDS = (
 
 @dataclass
 class IngestResult:
-    """Result of loading an inventory file without dropping incomplete rows."""
+    """Result of loading an inventory file without dropping incomplete rows.
+
+    Attributes
+    ----------
+    buildings : list of koinon_schema.Building
+        One record per input row, in file order, with per-field
+        provenance as described in the module docstring.
+    missing_fields : dict
+        Building id to the list of tracked field names that were absent.
+    warnings : list of str
+        One human-readable line per building with missing fields.
+    """
 
     buildings: list[Building]
     missing_fields: dict[str, list[str]] = field(default_factory=dict)
@@ -119,7 +139,28 @@ def _row_to_building(row: dict[str, Any], row_index: int) -> tuple[Building, lis
 
 
 def load_inventory(path: Path) -> IngestResult:
-    """Load buildings from a CSV or GeoJSON file, reporting every missing field."""
+    """Load buildings from a CSV or GeoJSON file, reporting every missing field.
+
+    Parameters
+    ----------
+    path : pathlib.Path
+        CSV, GeoJSON or JSON file. Coordinates in decimal degrees,
+        ``precision_m`` in metres, ``floor_area`` in m2,
+        ``occupancy_count`` in persons.
+
+    Returns
+    -------
+    IngestResult
+        Buildings tagged per field: `MEASURED` for location and floor
+        area, `ASSUMED` for occupancy count. Location precision
+        (metres, default 10) represents coordinate uncertainty. Missing
+        values are reported, never imputed.
+
+    Raises
+    ------
+    ValueError
+        If the file format is unsupported or a row has no ``id``.
+    """
     suffix = path.suffix.lower()
     rows: list[dict[str, Any]] = []
 
