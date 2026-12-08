@@ -1,4 +1,14 @@
-"""Static HTML and Assessment JSON report generation."""
+"""Static HTML and Assessment JSON report generation.
+
+Reports show annual damage probabilities (unit "1/year"), top-k
+probabilities (dimensionless), rank positions and rank-impact scores
+(dimensionless). Each value is written with its provenance tag and its
+interval; the intervals are propagated epistemic uncertainty from
+typology, hazard and fragility, not measurement error. A visible banner
+is printed on any page whose combined provenance is `SYNTHETIC` or
+`ILLUSTRATIVE`. Reports prioritise inspection by an engineer and give no
+verdicts.
+"""
 
 from __future__ import annotations
 
@@ -54,7 +64,30 @@ def build_assessments(
     method_version: str = "0.1.0",
     timestamp: datetime | None = None,
 ) -> list[Assessment]:
-    """Convert building risks and ranks into validated koinon-schema Assessment records."""
+    """Convert building risks and ranks into validated koinon-schema Assessment records.
+
+    Parameters
+    ----------
+    risks : list of BuildingRisk
+        Annual damage probabilities (1/year) with samples and intervals.
+    ranks : list of BuildingRank
+        Rank summaries; must include every building in ``risks``.
+    missing_fields : dict
+        Building id to the list of absent inventory fields.
+    method_version : str, optional
+        Version string recorded on each assessment.
+    timestamp : datetime.datetime, optional
+        Time recorded on each assessment; the current UTC time if omitted.
+
+    Returns
+    -------
+    list of koinon_schema.Assessment
+        One per building. Result quantities keep their own units and
+        tags (1/year, probability, rank); the interval on each is
+        propagated epistemic uncertainty. Input tags record the combined
+        risk-model provenance and `MEASURED` or `ASSUMED` inventory
+        completeness. The seed is recorded.
+    """
     ts = timestamp or datetime.now(UTC)
     rank_map = {r.building_id: r for r in ranks}
     assessments: list[Assessment] = []
@@ -100,7 +133,33 @@ def write_reports(
     warnings: list[str],
     timestamp: datetime | None = None,
 ) -> list[Assessment]:
-    """Write index.html, per-building HTML pages, assessments.json, and measure_next.json."""
+    """Write index.html, per-building HTML pages, assessments.json, and measure_next.json.
+
+    Parameters
+    ----------
+    out_dir : pathlib.Path
+        Output directory; created if absent.
+    risks : list of BuildingRisk
+        Annual damage probabilities (1/year).
+    ranks : list of BuildingRank
+        Rank summaries (positions, dimensionless probabilities).
+    voi_items : list of MeasureNextItem
+        Rank-impact scores (dimensionless) for missing fields.
+    missing_fields : dict
+        Building id to absent inventory fields.
+    warnings : list of str
+        Ingest warnings to print in the report.
+    timestamp : datetime.datetime, optional
+        Time recorded on assessments.
+
+    Returns
+    -------
+    list of koinon_schema.Assessment
+        The assessments written to ``assessments.json``. Every page and
+        file carries provenance tags; the pages print the provenance
+        banner when the combined tag is `SYNTHETIC` or `ILLUSTRATIVE`.
+        Intervals are propagated epistemic uncertainty.
+    """
     out_dir.mkdir(parents=True, exist_ok=True)
     b_dir = out_dir / "buildings"
     b_dir.mkdir(parents=True, exist_ok=True)
