@@ -1,6 +1,6 @@
 [project]
 name = "school-screen"
-version = "0.1.0"
+version = "0.1.1"
 description = "Seismic risk screening and prioritization for public school buildings with uncertainty."
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -40,7 +40,14 @@ line-length = 100
 target-version = "py312"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "W"]
+select = ["E", "F", "I", "W", "D"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+"scripts/**" = ["D"]
 
 [tool.pyright]
 typeCheckingMode = "basic"

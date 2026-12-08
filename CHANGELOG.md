@@ -2,6 +2,19 @@
 
 Newest first. Each section corresponds to an annotated git tag.
 
+## [v0.1.1]
+
+### Added
+- NumPy-style docstrings on every public module, class, method and function in `src/school_screen/`, stating units, the provenance tag of what is returned and what the uncertainty represents.
+- Ruff docstring rules (`D`, numpy convention) enabled for `src/`; tests and scripts are exempt.
+
+### Changed
+- `pyproject.toml` version is 0.1.1.
+- No behaviour change: docstrings only.
+
+### Fixed
+- Nothing.
+
 ## [v0.1.0]
 
 ### Added
