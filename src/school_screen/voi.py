@@ -1,4 +1,15 @@
-"""Value-of-information (VOI) analysis for prioritizing field data collection."""
+"""Value-of-information (VOI) analysis for prioritizing field data collection.
+
+For each missing building field, estimates how much learning it would
+change the building's ranking. The impact is a dimensionless score
+(unit label "rank_impact"): the shift in top-k probability plus the
+reduction in rank-interval width divided by the number of buildings.
+Its provenance combines the baseline and hypothetical risk tags, so
+`SYNTHETIC` or `ILLUSTRATIVE` inputs propagate. The reported interval is
+the range of impact over the hypothetical field values considered; it
+reflects which value the field might turn out to take, weighted by the
+inferred prior, not measurement error.
+"""
 
 from __future__ import annotations
 
@@ -17,7 +28,21 @@ from school_screen.typology import ILLUSTRATIVE_CLASSES, infer_typology
 
 @dataclass(frozen=True)
 class MeasureNextItem:
-    """One missing field prioritized by expected ranking impact."""
+    """One missing field prioritized by expected ranking impact.
+
+    Attributes
+    ----------
+    building_id : str
+        Identifier of the building with the missing field.
+    field : str
+        Name of the missing field.
+    expected_impact : Quantity
+        Expected ranking impact, unit "rank_impact" (dimensionless). The
+        standard deviation and interval represent the spread across
+        hypothetical values of the field.
+    provenance : Provenance
+        Combined tag of the inputs behind the estimate.
+    """
 
     building_id: str
     field: str
@@ -78,7 +103,38 @@ def compute_voi(
     seed: int = 0,
     sources_dir: Path | None = None,
 ) -> list[MeasureNextItem]:
-    """Estimate expected ranking impact of measuring each missing building field."""
+    """Estimate expected ranking impact of measuring each missing building field.
+
+    Parameters
+    ----------
+    buildings : list of koinon_schema.Building
+        Buildings in the portfolio.
+    baseline_risks : list of BuildingRisk
+        Current risks (annual probability, 1/year), one per building.
+    hazard_source : HazardSource
+        Source of hazard curves (rates 1/yr, IM in g).
+    fragility : FragilityRegistry
+        Fragility curves.
+    damage_state : str
+        Damage state whose ranking is examined.
+    k : int, optional
+        Top-k size.
+    n_samples : int, optional
+        Monte Carlo draws per hypothetical risk.
+    seed : int, optional
+        Random seed.
+    sources_dir : pathlib.Path, optional
+        Folder that may hold typology rules.
+
+    Returns
+    -------
+    list of MeasureNextItem
+        Sorted by descending expected impact. Impacts are dimensionless
+        ("rank_impact") with a combined provenance tag. The interval
+        represents spread over hypothetical field values, not
+        measurement error. Fields that do not affect the model get zero
+        impact. Empty input gives an empty list.
+    """
     if not buildings:
         return []
 
