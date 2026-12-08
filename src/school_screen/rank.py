@@ -1,4 +1,12 @@
-"""Portfolio ranking with top-k probabilities and rank intervals."""
+"""Portfolio ranking with top-k probabilities and rank intervals.
+
+Ranks are positions (1 is highest risk) among the buildings supplied;
+top-k probabilities are dimensionless probabilities. Both are computed
+from the Monte Carlo samples of the annual damage probabilities, so the
+rank intervals represent propagated epistemic uncertainty. Provenance is
+inherited from the risk inputs (`SYNTHETIC` or `ILLUSTRATIVE` propagate).
+Ranking prioritises inspection by an engineer; it gives no verdict.
+"""
 
 from __future__ import annotations
 
@@ -12,7 +20,23 @@ from school_screen.risk import BuildingRisk
 
 @dataclass(frozen=True)
 class BuildingRank:
-    """Ranking summary with uncertainty for one building (never a single bare score)."""
+    """Ranking summary with uncertainty for one building (never a single bare score).
+
+    Attributes
+    ----------
+    building_id : str
+        Identifier of the building.
+    top_k_prob : Quantity
+        Probability (dimensionless) of ranking in the top k, with a
+        normal-approximation 90% interval from the Monte Carlo sample
+        count.
+    rank_interval : tuple of int
+        5th and 95th percentile rank positions (1 = highest risk).
+    median_rank : float
+        Median rank position.
+    provenance : Provenance
+        Tag inherited from the risk inputs.
+    """
 
     building_id: str
     top_k_prob: Quantity
@@ -27,7 +51,29 @@ def rank_buildings(
     k: int = 3,
     seed: int = 0,
 ) -> list[BuildingRank]:
-    """Compute top-k probability and 5%-95% rank interval for each building."""
+    """Compute top-k probability and 5%-95% rank interval for each building.
+
+    Parameters
+    ----------
+    risks : list of BuildingRisk
+        Per-building risks with samples (annual probability, 1/year).
+    damage_state : str
+        Damage state whose risk is ranked.
+    k : int, optional
+        Size of the top group; clipped to the number of buildings.
+    seed : int, optional
+        Seed for random tie-breaking.
+
+    Returns
+    -------
+    list of BuildingRank
+        Sorted by descending top-k probability. Probabilities are
+        dimensionless; ranks are positions. The tag is inherited from the
+        damage risk. Intervals represent propagated epistemic uncertainty
+        across the Monte Carlo samples (rank) and sampling error of the
+        sample count (probability), not variability between sites.
+        Empty input gives an empty list.
+    """
     if not risks:
         return []
     n = len(risks)
