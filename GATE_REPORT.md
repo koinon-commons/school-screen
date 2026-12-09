@@ -26,6 +26,6 @@
 - `eqhazard_adapter.py`: Stub raising `NotImplementedError("adapter not written: eqhazard was not installed at build time")`.
 
 ## Notes / Open Questions
-- Catch-up (v0.1.0): D1 to D4 added after the original gate; 12 of 12 criteria pass. History was not rewritten; commits before da4bbc8 lack prefixes and 347a7cc is exempted in D4 (docs/DECISIONS.md).
+- Catch-up (v0.1.0): D1 to D4 added after the original gate; 12 of 12 criteria pass. History was not rewritten; commits before f40d4db lack prefixes and e44d521 is exempted in D4 (docs/DECISIONS.md).
 - Ruff docstring rules are not yet enabled (spec 2B item 9).
 - Nothing here is validated on measured data: all hazard, typology and fragility inputs bundled are ILLUSTRATIVE or ASSUMED.

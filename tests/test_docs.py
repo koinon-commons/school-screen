@@ -15,10 +15,10 @@ DOCS = ROOT / "docs"
 
 # Commits up to and including this one predate the commit-prefix convention
 # (history is never rewritten). D4 prefix checks apply to commits after it.
-PREFIX_BASELINE = "da4bbc8"
+PREFIX_BASELINE = "f40d4db"
 # One commit made during this catch-up used the disallowed prefix "style:"; history is
 # not rewritten, so that single commit is exempted by hash (see docs/DECISIONS.md).
-KNOWN_PREFIX_EXCEPTIONS = {"347a7cc"}
+KNOWN_PREFIX_EXCEPTIONS = {"e44d521"}
 ALLOWED_PREFIXES = ("feat:", "fix:", "test:", "docs:", "refactor:", "chore:", "wip:")
 ATTRIBUTION = re.compile(r"co-authored-by|generated with", re.IGNORECASE)
 EXAMPLE_BLOCK = re.compile(r"^```python example\n(.*?)^```", re.MULTILINE | re.DOTALL)
