@@ -1,0 +1,23 @@
+site_name: school-screen
+site_description: Seismic risk screening and prioritisation for public school buildings, with uncertainty.
+repo_url: https://github.com/koinon-commons/school-screen
+docs_dir: docs
+theme:
+  name: material
+nav:
+  - Home: index.md
+  - Modules:
+      - ingest: ingest.md
+      - typology: typology.md
+      - hazard: hazard.md
+      - fragility: fragility.md
+      - risk: risk.md
+      - rank: rank.md
+      - voi: voi.md
+      - report: report.md
+      - cli: cli.md
+      - eqhazard_adapter: eqhazard_adapter.md
+  - METHODS: METHODS.md
+  - DECISIONS: DECISIONS.md
+  - DEPENDENCIES: DEPENDENCIES.md
+  - NEEDS_SOURCES: NEEDS_SOURCES.md
