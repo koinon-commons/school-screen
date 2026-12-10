@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "school-screen"
+version: "0.1.1"
+license: Apache-2.0
+repository-code: "https://github.com/koinon-commons/school-screen"
+abstract: "Seismic risk screening and prioritization for public school buildings with uncertainty."
+authors:
+  - name: "Vish Ratnaswamy"
