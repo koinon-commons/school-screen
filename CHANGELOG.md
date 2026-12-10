@@ -2,6 +2,20 @@
 
 Newest first. Each section corresponds to an annotated git tag.
 
+## [Unreleased]
+
+### Added
+- README badge row, install note (side-by-side clone with `koinon-schema`) and repository map.
+- `CITATION.cff` and `SECURITY.md`.
+- CI workflow (`.github/workflows/ci.yml`) running ruff, pyright, pytest and the licence gate.
+- Documentation site: `mkdocs.yml` and a Pages workflow (`.github/workflows/docs.yml`); `mkdocs-material` recorded as CI-only in `docs/DEPENDENCIES.md`.
+
+### Changed
+- Nothing. No version change, no behaviour change.
+
+### Fixed
+- Nothing.
+
 ## [v0.1.1]
 
 ### Added
