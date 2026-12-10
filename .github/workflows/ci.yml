@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out school-screen
+        uses: actions/checkout@v4
+        with:
+          path: school-screen
+          fetch-depth: 0
+
+      - name: Check out koinon-schema (sibling folder for the path dependency)
+        uses: actions/checkout@v4
+        with:
+          repository: koinon-commons/koinon-schema
+          path: koinon-schema
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install
+        working-directory: school-screen
+        run: uv sync
+
+      - name: Ruff check
+        working-directory: school-screen
+        run: uv run ruff check
+
+      - name: Ruff format check
+        working-directory: school-screen
+        run: uv run ruff format --check
+
+      - name: Pyright
+        working-directory: school-screen
+        run: uv run pyright
+
+      - name: Tests
+        working-directory: school-screen
+        run: uv run pytest -q
+
+      - name: Licence gate
+        working-directory: school-screen
+        run: uv run python scripts/license_gate.py
