@@ -31,7 +31,10 @@ DS = "DS2_EXTENSIVE"
 N_BUILDINGS = 16
 N_SAMPLES = 150
 TOP_K = 4
-STAMP = "SYNTHETIC district, ILLUSTRATIVE fragility. Prioritises inspection; states nothing about safety."
+STAMP = (
+    "SYNTHETIC district, ILLUSTRATIVE fragility. "
+    "Prioritises inspection; states nothing about safety."
+)
 
 BLUE = "#2b6cb0"
 ORANGE = "#dd6b20"

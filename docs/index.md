@@ -1,9 +1,40 @@
 # school-screen
 
-A local, offline tool that ranks a portfolio of school buildings by seismic damage risk, with uncertainty on every result, so a district can decide where to send an engineer first. It also lists which missing inventory fields are most worth measuring.
+**Rank school buildings by earthquake risk, with uncertainty on every result, so an engineer goes to the right place first.**
 
-**It is not** an engineering assessment, a certification, or a verdict of any kind about a building. It needs no Phylas product, account or data.
+<p align="center">
+  <img src="_static/img/uncertainty_collapse.gif" alt="SYNTHETIC: rank intervals narrowing as structural class is measured for more buildings" width="720">
+</p>
 
-Provenance tags: `MEASURED`, `ASSUMED`, `DEFAULT`, `SYNTHETIC`, `ILLUSTRATIVE`. The bundled typology and fragility curves are `ILLUSTRATIVE`, so every bundled-example report shows a banner.
+<p align="center"><em>SYNTHETIC district, ILLUSTRATIVE fragility. Rank uncertainty narrows as structural class is measured for more buildings.</em></p>
 
-Module pages: [ingest](ingest.md), [typology](typology.md), [hazard](hazard.md), [fragility](fragility.md), [risk](risk.md), [rank](rank.md), [voi](voi.md), [report](report.md), [cli](cli.md), [eqhazard_adapter](eqhazard_adapter.md). Also [METHODS](METHODS.md), [DECISIONS](DECISIONS.md), [DEPENDENCIES](DEPENDENCIES.md), [NEEDS_SOURCES](NEEDS_SOURCES.md).
+`school-screen` is a local, offline tool. From a building inventory, a hazard curve file and fragility curves it computes the annual probability of reaching a damage state by seeded Monte Carlo, ranks the portfolio, and reports each rank as an interval and a top-k probability, never as a bare score. It also lists which missing inventory fields are most worth measuring.
+
+!!! warning "What this is not"
+    It prioritises inspection. It does not perform engineering inspections, certify structural adequacy, or issue any occupancy or safety verdict about a building. The bundled typology and fragility curves are `ILLUSTRATIVE` and every bundled-example report carries a banner saying so. It needs no Phylas product, account or data.
+
+## Where to start
+
+| I want to | Go to |
+|---|---|
+| See what the output looks like | [Gallery](gallery.md) |
+| Understand the method and equations | [Theory](theory.md) and [METHODS](METHODS.md) |
+| Run it on an inventory | [Worked examples](examples.md) |
+| Look up a function | [API reference](api.md) and the module pages below |
+| Check what is verified and what is not | [Status](status.md) |
+
+## Pipeline
+
+```text
+inventory.csv --> ingest --> typology --> risk (Monte Carlo) --> rank --> voi --> report
+                               ^               ^
+                         class probabilities   hazard curve samples + fragility curves
+```
+
+## Provenance tags
+
+Every quantity carries one of `MEASURED`, `ASSUMED`, `DEFAULT`, `SYNTHETIC`, `ILLUSTRATIVE`. Any `SYNTHETIC` or `ILLUSTRATIVE` input makes every derived result carry that tag, and every generated HTML page shows a banner.
+
+## Module pages
+
+[ingest](ingest.md), [typology](typology.md), [hazard](hazard.md), [fragility](fragility.md), [risk](risk.md), [rank](rank.md), [voi](voi.md), [report](report.md), [cli](cli.md), [eqhazard_adapter](eqhazard_adapter.md). Also [METHODS](METHODS.md), [DECISIONS](DECISIONS.md), [DEPENDENCIES](DEPENDENCIES.md), [NEEDS_SOURCES](NEEDS_SOURCES.md).
