@@ -11,16 +11,23 @@ markdown_extensions:
   - admonition
   - pymdownx.arithmatex:
       generic: true
+  - pymdownx.snippets:
+      base_path: ["."]
+  - tables
+  - toc:
+      permalink: true
 extra_javascript:
   - javascripts/mathjax.js
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
 nav:
   - Home: index.md
+  - Tutorial: tutorial.md
+  - How-to guides: howto.md
   - Gallery: gallery.md
   - Theory: theory.md
   - Worked examples: examples.md
+  - Architecture: architecture.md
   - API reference: api.md
-  - Status: status.md
   - Modules:
       - ingest: ingest.md
       - typology: typology.md
@@ -32,7 +39,14 @@ nav:
       - report: report.md
       - cli: cli.md
       - eqhazard_adapter: eqhazard_adapter.md
-  - METHODS: METHODS.md
-  - DECISIONS: DECISIONS.md
-  - DEPENDENCIES: DEPENDENCIES.md
-  - NEEDS_SOURCES: NEEDS_SOURCES.md
+  - Methods and sources:
+      - METHODS: METHODS.md
+      - DEPENDENCIES: DEPENDENCIES.md
+      - NEEDS_SOURCES: NEEDS_SOURCES.md
+      - Design notes: design-notes.md
+  - Status and limits:
+      - Status: status.md
+      - Limitations: limitations.md
+      - FAQ: faq.md
+      - Glossary: glossary.md
+      - Changelog: changelog.md

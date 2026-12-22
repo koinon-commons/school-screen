@@ -48,6 +48,20 @@ The top-k probability carries a normal-approximation 90% interval, \(\hat p \pm 
 
 For each missing field of each building, hypothetical values are substituted (for structural class, each class weighted by its current probability), the risk is recomputed, and the change in the building's ranking relative to the baseline is measured. The probability-weighted mean is the expected rank impact (dimensionless), with an interval over the hypothetical values. This identifies which measurement would narrow the ranking most; it is a prioritisation aid, not a measure of building condition.
 
+## A closed-form check
+
+For a power-law hazard curve \(G(x) = k_0 x^{-k}\) and a lognormal fragility with median \(m\) and log-standard deviation \(\beta\), the annual rate integral has the closed form (Cornell et al., 2002)
+
+\[
+\lambda_d = G(m)\,\exp\!\left(\tfrac12 k^2 \beta^2\right).
+\]
+
+The numerical integral in `risk.integrate_annual_rate` is tested against high-resolution quadrature of the same integrand (criterion K1, `tests/test_acceptance.py`). The closed form is a useful sanity check on a hand calculation: it shows that the rate rises with the hazard slope \(k\) and with the fragility dispersion \(\beta\), which is why the aleatory spread of the fragility curve cannot be ignored. The package does not use the closed form, because real hazard curves are tabulated and not power laws.
+
+## Why intervals and not scores
+
+Two buildings with the same mean annual probability can have very different rank intervals when one has a recorded structural class and the other does not. A bare score hides this. The package carries the whole joint sample through ranking so that the rank interval and top-k probability reflect every source of uncertainty together, and the value-of-information step then says which missing field would shrink the interval most.
+
 ## What the numbers mean
 
 The outputs support one decision: where to send an engineer first. They say nothing about whether any building is safe or unsafe to occupy, and they are only as good as their inputs, which here are synthetic or illustrative.

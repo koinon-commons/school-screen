@@ -17,11 +17,15 @@
 
 | I want to | Go to |
 |---|---|
+| Follow the pipeline step by step with real output | [Tutorial](tutorial.md) |
 | See what the output looks like | [Gallery](gallery.md) |
+| Do a specific task | [How-to guides](howto.md) |
+| See how the code is organised | [Architecture](architecture.md) |
 | Understand the method and equations | [Theory](theory.md) and [METHODS](METHODS.md) |
 | Run it on an inventory | [Worked examples](examples.md) |
 | Look up a function | [API reference](api.md) and the module pages below |
-| Check what is verified and what is not | [Status](status.md) |
+| Check what is verified and what is not | [Status](status.md) and [Limitations](limitations.md) |
+| Look up a term or a common question | [Glossary](glossary.md) and [FAQ](faq.md) |
 
 ## Pipeline
 
@@ -37,4 +41,4 @@ Every quantity carries one of `MEASURED`, `ASSUMED`, `DEFAULT`, `SYNTHETIC`, `IL
 
 ## Module pages
 
-[ingest](ingest.md), [typology](typology.md), [hazard](hazard.md), [fragility](fragility.md), [risk](risk.md), [rank](rank.md), [voi](voi.md), [report](report.md), [cli](cli.md), [eqhazard_adapter](eqhazard_adapter.md). Also [METHODS](METHODS.md), [DECISIONS](DECISIONS.md), [DEPENDENCIES](DEPENDENCIES.md), [NEEDS_SOURCES](NEEDS_SOURCES.md).
+[ingest](ingest.md), [typology](typology.md), [hazard](hazard.md), [fragility](fragility.md), [risk](risk.md), [rank](rank.md), [voi](voi.md), [report](report.md), [cli](cli.md), [eqhazard_adapter](eqhazard_adapter.md). Also [METHODS](METHODS.md), [Design notes](design-notes.md), [DEPENDENCIES](DEPENDENCIES.md), [NEEDS_SOURCES](NEEDS_SOURCES.md).
