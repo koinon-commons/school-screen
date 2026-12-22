@@ -53,6 +53,7 @@ convention = "numpy"
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["D"]
 "scripts/**" = ["D"]
+"scripts/make_tutorial.py" = ["D", "E501"]
 
 [tool.pyright]
 typeCheckingMode = "basic"
