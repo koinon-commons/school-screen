@@ -162,16 +162,16 @@ def rank_matrix(risks: list[BuildingRisk], seed: int = 0) -> np.ndarray:
     return ranks
 
 
-def stamp(fig: plt.Figure) -> None:
-    """Label a figure as synthetic."""
-    fig.text(0.01, 0.005, STAMP, fontsize=7.5, color=GREY, ha="left", va="bottom")
+def stamp(fig: plt.Figure, text: str = STAMP) -> None:
+    """Label a figure as synthetic or illustrative."""
+    fig.text(0.01, 0.005, text, fontsize=7.5, color=GREY, ha="left", va="bottom")
 
 
-def save(fig: plt.Figure, name: str) -> Path:
+def save(fig: plt.Figure, name: str, stamp_text: str = STAMP) -> Path:
     """Save a figure under docs/_static/img."""
     IMG.mkdir(parents=True, exist_ok=True)
     path = IMG / name
-    stamp(fig)
+    stamp(fig, stamp_text)
     fig.savefig(path, bbox_inches="tight", facecolor="white")
     plt.close(fig)
     return path
