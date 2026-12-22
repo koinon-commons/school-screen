@@ -22,7 +22,7 @@ CELLS: list[tuple[str, str]] = [
         "# Tutorial: from an inventory to a ranked list\n\n"
         "This page walks through the pipeline one stage at a time on the bundled example "
         "files (`examples/inventory.csv`, `examples/hazard.csv`, "
-        "`examples/fragility_illustrative.json`). Every code block is executed by "
+        "`examples/fragility_illustrative.json`). Every code block is executed in order by "
         "`scripts/make_tutorial.py`, which pastes the real output under it, and by the "
         "test suite. All numbers are `ILLUSTRATIVE`: they show how the package behaves, "
         "not how any real building behaves.\n\n"
@@ -143,7 +143,7 @@ def build() -> str:
             exec(compile(code, "tutorial", "exec"), ns)
         parts.append(
             md
-            + "\n\n```python example\n"
+            + "\n\n```python\n"
             + code
             + "\n```\n\nOutput:\n\n```text\n"
             + buf.getvalue().rstrip()

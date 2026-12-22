@@ -1,12 +1,12 @@
 # Tutorial: from an inventory to a ranked list
 
-This page walks through the pipeline one stage at a time on the bundled example files (`examples/inventory.csv`, `examples/hazard.csv`, `examples/fragility_illustrative.json`). Every code block is executed by `scripts/make_tutorial.py`, which pastes the real output under it, and by the test suite. All numbers are `ILLUSTRATIVE`: they show how the package behaves, not how any real building behaves.
+This page walks through the pipeline one stage at a time on the bundled example files (`examples/inventory.csv`, `examples/hazard.csv`, `examples/fragility_illustrative.json`). Every code block is executed in order by `scripts/make_tutorial.py`, which pastes the real output under it, and by the test suite. All numbers are `ILLUSTRATIVE`: they show how the package behaves, not how any real building behaves.
 
 ## 1. Load the inventory
 
 `load_inventory` parses the CSV into `koinon_schema.Building` records. Blank cells stay missing; they are never filled with a guess.
 
-```python example
+```python
 from pathlib import Path
 
 from school_screen.ingest import load_inventory
@@ -32,7 +32,7 @@ warnings: ['SCH-002: missing structural_class', 'SCH-003: missing year_built, st
 
 A stated class is used as given. When the class is unknown, the result is a probability distribution over the three illustrative classes, so the uncertainty carries forward instead of being hidden.
 
-```python example
+```python
 from school_screen.typology import infer_typology
 
 for b in ing.buildings[:3]:
@@ -53,7 +53,7 @@ SCH-003 {'ILL_CLASS_A': 0.25, 'ILL_CLASS_B': 0.3, 'ILL_CLASS_C': 0.45} ILLUSTRAT
 
 The hazard file gives annual exceedance rates (1/year) at intensity levels (g); its three rate columns become three epistemic samples. See the [gallery](gallery.md) for a plot of both.
 
-```python example
+```python
 from school_screen.fragility import FragilityRegistry
 from school_screen.hazard import FileHazardSource
 
@@ -79,7 +79,7 @@ provenance: ASSUMED ILLUSTRATIVE
 
 `compute_building_risk` draws a class, a hazard row and fragility parameters, integrates the annual rate, and reports the mean with a 5-95% interval. The seed is an input, so the run is reproducible.
 
-```python example
+```python
 from school_screen.risk import compute_building_risk
 
 ds = frag.damage_states[-1]
@@ -107,7 +107,7 @@ SCH-005: 1.70e-03 1/year, 90% [2.3e-04, 5.4e-03]
 
 Buildings are ordered in every joint draw. The result is a rank interval and the probability of being in the top k, never a bare position.
 
-```python example
+```python
 from school_screen.rank import rank_buildings
 
 for r in rank_buildings(risks, ds, k=2):
@@ -131,7 +131,7 @@ SCH-004: rank 3-5, top-2 probability 0.01
 
 `compute_voi` substitutes hypothetical values for each missing field and measures how much the ranking would move. A large expected impact means measuring that field would resolve the most ordering.
 
-```python example
+```python
 from school_screen.voi import compute_voi
 
 items = compute_voi(ing.buildings, risks, haz, frag, ds, k=2, n_samples=40, seed=0)
@@ -153,7 +153,7 @@ SCH-005 year_built 0.14
 
 The CLI does all of the above and writes static HTML plus validated `Assessment` JSON. Every page carries the ILLUSTRATIVE banner.
 
-```python example
+```python
 import json
 import tempfile
 
