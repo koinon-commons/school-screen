@@ -17,7 +17,7 @@ DOCS = ROOT / "docs"
 # (history is never rewritten). D4 prefix checks apply to commits after it.
 PREFIX_BASELINE = "f40d4db"
 # One commit made during this catch-up used the disallowed prefix "style:"; history is
-# not rewritten, so that single commit is exempted by hash (see docs/DECISIONS.md).
+# not rewritten, so that single commit is exempted by hash (see docs/design-notes.md).
 KNOWN_PREFIX_EXCEPTIONS = {"e44d521"}
 ALLOWED_PREFIXES = ("feat:", "fix:", "test:", "docs:", "refactor:", "chore:", "wip:")
 ATTRIBUTION = re.compile(r"co-authored-by|generated with", re.IGNORECASE)
@@ -45,7 +45,7 @@ def _example_blocks() -> list[tuple[str, str]]:
 def test_D1_every_module_has_a_docs_page() -> None:
     missing = [m for m in _modules() if not (DOCS / f"{m}.md").exists()]
     assert not missing, f"modules without docs/<module>.md: {missing}"
-    for name in ("index.md", "METHODS.md", "DECISIONS.md", "DEPENDENCIES.md", "NEEDS_SOURCES.md"):
+    for name in ("index.md", "METHODS.md", "DEPENDENCIES.md", "NEEDS_SOURCES.md"):
         assert (DOCS / name).exists(), name
 
 
@@ -95,3 +95,36 @@ def test_D4_commit_subjects_have_allowed_prefix_and_no_trailers() -> None:
     bad = [s for s in subjects if not s.startswith(ALLOWED_PREFIXES)]
     assert not bad, bad
     assert all(len(s) < 72 for s in subjects), [s for s in subjects if len(s) >= 72]
+
+
+def test_every_docs_page_is_in_the_nav() -> None:
+    nav = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
+    missing = [p.name for p in sorted(DOCS.glob("*.md")) if p.name not in nav]
+    assert not missing, f"docs pages missing from mkdocs.yml nav: {missing}"
+
+
+def test_gallery_figures_exist_and_are_referenced_by_scripts() -> None:
+    gallery = (DOCS / "gallery.md").read_text(encoding="utf-8")
+    for name in re.findall(r"_static/img/([\w.]+)", gallery):
+        assert (DOCS / "_static" / "img" / name).exists(), name
+    scripts = "".join(p.read_text(encoding="utf-8") for p in (ROOT / "scripts").rglob("*.py"))
+    for name in ("curves.png", "convergence.png", "ranked_uncertainty.png", "sensitivity.png"):
+        assert name in scripts, name
+
+
+def test_no_em_dashes_in_docs_prose() -> None:
+    bad = [p.name for p in DOCS.glob("*.md") if "—" in p.read_text(encoding="utf-8")]
+    assert not bad, bad
+
+
+def test_tutorial_output_is_current(monkeypatch: pytest.MonkeyPatch) -> None:
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "make_tutorial", ROOT / "scripts" / "make_tutorial.py"
+    )
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    monkeypatch.chdir(ROOT)
+    assert mod.build() == (DOCS / "tutorial.md").read_text(encoding="utf-8")
