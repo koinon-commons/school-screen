@@ -16,6 +16,8 @@ This page lists what the package does not do and where its outputs should not be
 | Example hazard curve (`examples/hazard.csv`) | Invented numbers tagged `ASSUMED` by the file reader; not from a hazard model |
 | Example inventory | Five invented schools; the figures use 16 invented buildings |
 
+Real public structure and fragility data were considered and not bundled. The candidate sources found (the Hazus earthquake technical manual tables) are PDF tables with no machine-readable release whose licence could be confirmed, and using them would also need a mapping from their building taxonomy to this package's typology, which is a modelling decision and not a data download. Constants are only transcribed from files placed in `sources/`, so nothing was typed in from memory.
+
 Every figure and table in this documentation therefore shows how the machinery behaves, not what any real district looks like. The real-world accuracy of the method has not been validated against observed damage.
 
 ## Known gaps in the code
