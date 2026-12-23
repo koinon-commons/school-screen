@@ -133,7 +133,7 @@ Nothing in this repository requires a Phylas product, Phylas account, or Phylas 
 | Fragility and typology constants | `ILLUSTRATIVE` placeholders; no published source transcribed |
 | Hazard | File reader and a `SYNTHETIC` generator; eqhazard adapter is an interface |
 | Real-world validation | None. Outputs prioritise inspection only |
-| Releases | v0.1.1 (alpha) |
+| Releases | v0.1.2 (alpha) |
 
 See [Limitations](https://koinon-commons.github.io/school-screen/limitations/) for the known gaps.
 

@@ -1,6 +1,6 @@
 [project]
 name = "school-screen"
-version = "0.1.1"
+version = "0.1.2"
 description = "Seismic risk screening and prioritization for public school buildings with uncertainty."
 readme = "README.md"
 license = { text = "Apache-2.0" }
