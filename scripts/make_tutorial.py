@@ -1,8 +1,9 @@
-"""Execute the tutorial cells and write docs/tutorial.md with the captured output.
+"""Execute the tutorial cells in a real Jupyter kernel and write docs/tutorial.ipynb.
 
 Run from the repository root: ``uv run python scripts/make_tutorial.py``. Each code cell
-is run in one shared namespace with the bundled (ILLUSTRATIVE) example files, and its
-stdout is pasted under it, so the page shows real output and nothing typed by hand.
+is executed in order in one kernel (nbclient) with the bundled (ILLUSTRATIVE) example
+files, so the stored outputs are real and nothing is typed by hand. Needs the ``docs``
+dependency group: ``uv sync --group docs``.
 """
 
 from __future__ import annotations
@@ -15,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "docs" / "tutorial.md"
+OUT = ROOT / "docs" / "tutorial.ipynb"
 
 CELLS: list[tuple[str, str]] = [
     (
@@ -132,26 +133,56 @@ def _format(code: str) -> str:
     return proc.stdout.rstrip().replace("\r\n", "\n")
 
 
-def build() -> str:
+def cell_sources() -> list[tuple[str, str]]:
+    """The (markdown, formatted code) pairs, in order."""
+    return [(md, _format(raw)) for md, raw in CELLS]
+
+
+def run_in_process() -> list[str]:
+    """Run the code cells in one namespace and return each cell's stdout.
+
+    Used by the test suite to check the stored notebook outputs without a kernel.
+    """
     os.chdir(ROOT)
     ns: dict = {"__name__": "__tutorial__"}
-    parts: list[str] = []
-    for md, raw in CELLS:
-        code = _format(raw)
+    outs: list[str] = []
+    for _, code in cell_sources():
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             exec(compile(code, "tutorial", "exec"), ns)
-        parts.append(
-            md
-            + "\n\n```python\n"
-            + code
-            + "\n```\n\nOutput:\n\n```text\n"
-            + buf.getvalue().rstrip()
-            + "\n```\n"
-        )
-    return "\n".join(parts)
+        outs.append(buf.getvalue())
+    return outs
+
+
+def build():
+    """Build the notebook and execute it in a kernel with the repository root as cwd."""
+    import nbformat
+    from nbclient import NotebookClient
+
+    nb = nbformat.v4.new_notebook()
+    nb.metadata["kernelspec"] = {
+        "display_name": "Python 3",
+        "language": "python",
+        "name": "python3",
+    }
+    for md, code in cell_sources():
+        nb.cells.append(nbformat.v4.new_markdown_cell(md))
+        nb.cells.append(nbformat.v4.new_code_cell(code))
+    NotebookClient(
+        nb, timeout=600, kernel_name="python3", resources={"metadata": {"path": str(ROOT)}}
+    ).execute()
+    for i, cell in enumerate(nb.cells):
+        cell["id"] = f"cell-{i:02d}"
+        if cell.cell_type == "code":
+            cell.execution_count = None
+            for o in cell.outputs:
+                o.pop("execution_count", None)
+    nbformat.validate(nb)
+    return nb
 
 
 if __name__ == "__main__":
-    OUT.write_text(build(), encoding="utf-8")
+    import nbformat
+
+    nbformat.write(build(), OUT)
     print("wrote", OUT)

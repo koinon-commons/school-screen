@@ -22,8 +22,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install mkdocs-material (CI only, not a project dependency)
-        run: pip install mkdocs-material
+      - name: Install mkdocs-material (CI only, not project dependencies)
+        run: pip install mkdocs-material mkdocs-jupyter
       - name: Build
         run: mkdocs build --strict
       - uses: actions/upload-pages-artifact@v3

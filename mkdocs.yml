@@ -19,9 +19,14 @@ markdown_extensions:
 extra_javascript:
   - javascripts/mathjax.js
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+plugins:
+  - search
+  - mkdocs-jupyter:
+      execute: false
+      include_source: false
 nav:
   - Home: index.md
-  - Tutorial: tutorial.md
+  - Tutorial: tutorial.ipynb
   - How-to guides: howto.md
   - Gallery: gallery.md
   - Theory: theory.md

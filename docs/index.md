@@ -17,7 +17,7 @@
 
 | I want to | Go to |
 |---|---|
-| Follow the pipeline step by step with real output | [Tutorial](tutorial.md) |
+| Follow the pipeline step by step with real output | [Tutorial](tutorial.ipynb) |
 | See what the output looks like | [Gallery](gallery.md) |
 | Do a specific task | [How-to guides](howto.md) |
 | See how the code is organised | [Architecture](architecture.md) |

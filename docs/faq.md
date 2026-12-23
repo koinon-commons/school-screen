@@ -4,7 +4,7 @@
 
 **Why are all the numbers marked ILLUSTRATIVE or SYNTHETIC?** No published fragility, typology or hazard source is bundled, and nothing was transcribed from memory. The tags make that visible on every result and every report page. See [Limitations](limitations.md).
 
-**Why does a building with missing data have such a wide rank interval?** Because the data do not separate it from its neighbours. The interval is the honest answer; the [measure-next](tutorial.md) list says which field would narrow it most.
+**Why does a building with missing data have such a wide rank interval?** Because the data do not separate it from its neighbours. The interval is the honest answer; the [measure-next](tutorial.ipynb) list says which field would narrow it most.
 
 **Can adding data make an interval wider?** Occasionally, by Monte Carlo noise at small sample sizes, but in expectation measuring a field narrows the ranking. The test suite checks that removing a field never narrows an interval.
 

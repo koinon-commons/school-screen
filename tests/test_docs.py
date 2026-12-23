@@ -117,7 +117,7 @@ def test_no_em_dashes_in_docs_prose() -> None:
     assert not bad, bad
 
 
-def test_tutorial_output_is_current(monkeypatch: pytest.MonkeyPatch) -> None:
+def _load_make_tutorial():
     import importlib.util
 
     spec = importlib.util.spec_from_file_location(
@@ -126,5 +126,30 @@ def test_tutorial_output_is_current(monkeypatch: pytest.MonkeyPatch) -> None:
     assert spec and spec.loader
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
+    return mod
+
+
+def test_tutorial_notebook_matches_sources_and_outputs(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The committed notebook has the current cell sources and its stored outputs are real.
+
+    The stored outputs come from a Jupyter kernel; here the same code is re-run in process
+    and the stdout must match exactly, so a stale or hand-edited notebook fails.
+    """
+    import json
+
+    mod = _load_make_tutorial()
     monkeypatch.chdir(ROOT)
-    assert mod.build() == (DOCS / "tutorial.md").read_text(encoding="utf-8")
+    nb = json.loads((DOCS / "tutorial.ipynb").read_text(encoding="utf-8"))
+    code_cells = [c for c in nb["cells"] if c["cell_type"] == "code"]
+    md_cells = [c for c in nb["cells"] if c["cell_type"] == "markdown"]
+    sources = mod.cell_sources()
+    assert len(code_cells) == len(md_cells) == len(sources)
+    for (md, code), mcell, ccell in zip(sources, md_cells, code_cells, strict=True):
+        assert "".join(mcell["source"]) == md
+        assert "".join(ccell["source"]) == code
+    stored = [
+        "".join("".join(o["text"]) for o in c["outputs"] if o["output_type"] == "stream")
+        for c in code_cells
+    ]
+    assert all(not any(o["output_type"] == "error" for o in c["outputs"]) for c in code_cells)
+    assert stored == mod.run_in_process()

@@ -24,7 +24,7 @@ inventory.csv / .geojson
      report ---------> index.html, buildings/<id>.html, assessments.json, measure_next.json
 ```
 
-`cli.run_screening` wires these together in exactly this order; the [tutorial](tutorial.md) does the same by hand.
+`cli.run_screening` wires these together in exactly this order; the [tutorial](tutorial.ipynb) does the same by hand.
 
 ## Module responsibilities
 

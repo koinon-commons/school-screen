@@ -99,10 +99,10 @@ Open `out/index.html`. The banner at the top states the weakest provenance in th
 
 Use enough draws that the interval widths stop moving: the [convergence figure](gallery.md#monte-carlo-convergence) shows the width settling by a few hundred draws on the bundled example. The default in the CLI is 200. Increase it when ranks near the top-k cut matter.
 
-## Regenerate the figures and the tutorial output
+## Regenerate the figures and the tutorial notebook
 
 ```bash
-uv sync --group figures
+uv sync --group figures --group docs
 uv run python scripts/figures/make_ranking.py
 uv run python scripts/figures/make_collapse.py
 uv run python scripts/figures/make_sensitivity.py
@@ -115,6 +115,6 @@ uv run python scripts/make_api_docs.py
 ## Build the documentation site locally
 
 ```bash
-pip install mkdocs-material
+pip install mkdocs-material mkdocs-jupyter
 mkdocs build --strict
 ```

@@ -68,7 +68,7 @@ The quick start runs from inside `school-screen/` and writes `out/index.html` pl
 
 | Page | What it gives you |
 |---|---|
-| [Tutorial](https://koinon-commons.github.io/school-screen/tutorial/) | The pipeline one stage at a time, with real captured output |
+| [Tutorial](https://koinon-commons.github.io/school-screen/tutorial/) | The pipeline one stage at a time, as an executed notebook with real outputs |
 | [How-to guides](https://koinon-commons.github.io/school-screen/howto/) | Custom hazard source, fragility file, reproducibility, regenerating figures |
 | [Theory](https://koinon-commons.github.io/school-screen/theory/) | Equations, a closed-form check and references |
 | [Architecture](https://koinon-commons.github.io/school-screen/architecture/) | Data flow and module responsibilities |
