@@ -10,7 +10,7 @@ The probability that a building of structural class \(c\) reaches or exceeds dam
 P(DS \ge d \mid IM = x) = \Phi\!\left(\frac{\ln x - \ln m_{c,d}}{\beta_{c,d}}\right)
 \]
 
-where \(\Phi\) is the standard normal CDF, \(m\) the median in g and \(\beta\) the logarithmic standard deviation. The lognormal form is the usual convention in seismic fragility work (see Kennedy and Ravindra, 1984; Porter, 2021).
+where \(\Phi\) is the standard normal CDF, \(m\) the median in g and \(\beta\) the logarithmic standard deviation. The lognormal form is the usual convention in seismic fragility work (see Kennedy and Ravindra, 1984; Porter, 2015).
 
 ## Annual rate of damage
 
@@ -70,4 +70,6 @@ The outputs support one decision: where to send an engineer first. They say noth
 
 - Kennedy, R. P. and Ravindra, M. K. (1984). Seismic fragilities for nuclear power plant risk studies. *Nuclear Engineering and Design* 79(1), 47-68.
 - Cornell, C. A., Jalayer, F., Hamburger, R. O. and Foutch, D. A. (2002). Probabilistic basis for 2000 SAC Federal Emergency Management Agency steel moment frame guidelines. *Journal of Structural Engineering* 128(4), 526-533.
-- Porter, K. (2021). A beginner's guide to fragility, vulnerability, and risk. University of Colorado Boulder.
+- Porter, K. (2015). A beginner's guide to fragility, vulnerability, and risk. In *Encyclopedia of Earthquake Engineering*, Springer, Berlin, Heidelberg. doi:10.1007/978-3-642-36197-5_256-1.
+
+Each reference was checked against its Crossref record (title, authors, year, journal, volume, pages, DOI) on 2026-12-22. Cornell et al. is doi:10.1061/(ASCE)0733-9445(2002)128:4(526) and Kennedy and Ravindra is doi:10.1016/0029-5493(84)90188-2.
